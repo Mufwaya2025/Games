@@ -2,11 +2,22 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
+  // PWA Configuration
+  generateEtags: true,
+  // Service worker registration
+  pwa: {
+    dest: "public",
+    register: true,
+    skipWaiting: false,
+    disable: process.env.NODE_ENV === "development",
+    runtimeCaching: {
+      urlPatterns: [/\/api\/.*/],
+    },
+    buildExcludes: [/middleware-manifest\.json$/],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
-  reactStrictMode: false,
   eslint: {
     ignoreDuringBuilds: true,
   },
