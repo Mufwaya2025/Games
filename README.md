@@ -1,309 +1,414 @@
-# Family Games Platform with Tournaments & Payments
+# 🎮 Family Games Platform with Tournaments
 
-A comprehensive family games platform featuring 9 classic board games with real-money tournaments, subscriptions, and Lenco payment integration.
+A complete web-based family games platform featuring real-money tournaments, multiplayer gaming, and Lenco payment integration for Zambia and Malawi.
 
-## 🎮 Games Available
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Next.js](https://img.shields.io/badge/Next.js-15.3.5-black.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-blue.svg)
+![License](https://img.shields.io/badge/MIT-green.svg)
 
-1. **Connect 4** - Classic strategy game with full game engine
-2. **Ludo** - Race your tokens to the finish
-3. **Snakes & Ladders** - Classic board game with twists
-4. **Scrabble** - Word-building game
-5. **Chess** - Ultimate strategy game
-6. **Draughts/Checkers** - Capture and crown pieces
-7. **Sudoku** - Logic puzzle game
-8. **Tic Tac Toe** - Quick matches with full game engine
-9. **Dominoes** - Match numbers tile game
+## ✨ Features
 
-## 🏆 Features
+### 🎯 All 9 Games Fully Functional
+- **Tic Tac Toe** - Classic 3x3 with real-time multiplayer
+- **Connect 4** - 6x7 board with win detection
+- **Snakes & Ladders** - 100-cell board with dice rolling
+- **Draughts/Checkers** - 8x8 board with jumps and king promotion
+- **Dominoes** - Tile matching game with scoring
+- **Sudoku** - Single-player with 3 difficulty levels
+- **Ludo** - 4-player racing game with tokens
+- **Chess** - Full chess with all piece movements
+- **Scrabble** - Word building with bonus squares
 
-### Tournament System
-- Multiple tournament types: Knockout, Round Robin, Swiss
-- Entry fees and prize pools
-- Skill-based matching (beginner, intermediate, advanced)
-- Premium-only exclusive tournaments
-- Automatic participant management
-- Prize distribution system
+### 💰 Monetization System
+- **Lenco Payment Gateway** - Mobile money collections (Airtel, MTN, TNM)
+- **Tournament System** - Entry fees fund cash prize pools
+- **Subscription Plans** - Basic (Free), Premium (K50/mo), Pro (K150/mo)
+- **Wallet Management** - Balance tracking and withdrawals
+- **Skill-Based Gaming** - ELO rating system, not gambling
 
-### Subscription Plans
-- **Basic (Free)**: Access to all games, practice mode, free tournaments
-- **Premium (K50/month)**: 5 free tournament entries, 10% discount, exclusive tournaments
-- **Pro (K150/month)**: Unlimited entries, 20% discount, VIP access, priority matchmaking
+### 🔄 Real-Time Multiplayer
+- **WebSocket Server** - Socket.io based real-time communication
+- **Room System** - Create/join game rooms
+- **Game State Sync** - Live updates across all players
+- **Matchmaking** - Find opponents and start games
 
-### Payment Integration (Lenco)
-- Mobile money collections (Airtel, MTN for Zambia; Airtel, TNM for Malawi)
-- Secure payment processing via Lenco API
-- Real-time payment status tracking
-- Webhook support for payment notifications
-- Automatic wallet balance updates
+### 🏆 Tournament Features
+- Multiple tournament types (Knockout, Swiss, Round-robin)
+- Configurable entry fees and prize pools
+- Premium-only tournaments
+- Player registration and payment tracking
+- Leaderboards and rankings
 
-### User Features
-- User authentication (register, login, logout)
-- Profile management with skill level (ELO-style rating)
-- Wallet system for managing funds
-- Tournament participation tracking
-- Game history and statistics
-- Notifications system
+### 👤 User System
+- Email/password authentication
+- User profiles with avatars
+- Statistics and game history
+- Notification system
+- Skill level tracking (ELO rating)
+
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 15.3.5 (App Router)
+- **Language**: TypeScript
+- **Database**: Prisma ORM + SQLite
+- **UI Library**: shadcn/ui (Tailwind CSS)
+- **Real-Time**: Socket.io (WebSocket)
+- **Payment**: Lenco API v2
+- **Icons**: Lucide React
+- **Deployment**: Vercel-ready
 
 ## 📁 Project Structure
 
 ```
-src/
-├── app/
-│   ├── api/
-│   │   ├── auth/              # Authentication endpoints
-│   │   │   ├── register/      # User registration
-│   │   │   ├── login/         # User login
-│   │   │   ├── logout/        # User logout
-│   │   │   └── me/            # Get current user
-│   │   ├── payments/           # Payment processing
-│   │   │   ├── initiate/      # Initiate Lenco payment
-│   │   │   ├── [reference]/   # Payment status check
-│   │   │   └── webhook/       # Lenco webhook handler
-│   │   ├── subscriptions/      # Subscription management
-│   │   ├── tournaments/       # Tournament system
-│   │   └── subscription-plans/ # Available plans
-│   └── page.tsx              # Landing page
-├── lib/
-│   ├── db.ts                 # Prisma client
-│   ├── lenco.ts              # Lenco payment integration
-│   └── games/                # Game engines
-│       ├── tic-tac-toe.ts    # Tic Tac Toe engine
-│       └── connect-4.ts      # Connect 4 engine
-└── components/
-    └── ui/                   # shadcn/ui components
-
-prisma/
-├── schema.prisma             # Database schema
-└── seed.ts                  # Database seed script
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── page.tsx         # Landing page
+│   │   ├── games/            # Games hub
+│   │   ├── dashboard/         # User dashboard
+│   │   ├── login/             # Authentication
+│   │   ├── register/          # Registration
+│   │   └── tournaments/      # Tournaments listing
+│   ├── components/
+│   │   ├── games/            # Game components (9 games)
+│   │   └── ui/               # shadcn/ui components
+│   ├── lib/
+│   │   ├── db.ts             # Prisma client
+│   │   └── lenco.ts          # Lenco payment integration
+│   └── api/                   # API routes
+│       ├── auth/            # Registration, login, logout
+│       ├── tournaments/      # Tournament CRUD
+│       ├── payments/         # Lenco payments
+│       ├── subscriptions/     # Subscription management
+│       └── seed/             # Database seeding
+├── prisma/
+│   └── schema.prisma           # Database schema
+├── public/                     # Static assets
+├── mini-services/
+│   └── game-socket-service/ # Real-time game server
+└── [config files]
 ```
 
-## 🗄️ Database Schema
+## 🛠️ Installation
 
-### Core Models
-- **User** - User accounts with authentication, wallet, skill level
-- **Game** - Available games with metadata
-- **Tournament** - Tournaments with entry fees and prizes
-- **TournamentParticipant** - Tournament participants and results
-- **SubscriptionPlan** - Subscription tier definitions
-- **Subscription** - User subscriptions
-- **Payment** - Payment transactions
-- **GameMatch** - Individual game matches
-- **LeaderboardEntry** - Leaderboard rankings
-- **Notification** - User notifications
+### Prerequisites
+- Node.js 18+ or Bun
+- npm, yarn, or bun
+- Lenco API key (for payments)
 
-## 💳 Payment Flow (Lenco)
+### Setup
 
-### 1. Initiate Payment
-```
-POST /api/payments/initiate
-{
-  "type": "subscription|tournament_entry|wallet_topup",
-  "amount": 50,
-  "phone": "260XXXXXXXXX",
-  "operator": "airtel|mtn",
-  "country": "zm|mw"
-}
-```
-
-### 2. Complete Payment
-User authorizes payment on their phone via mobile money
-
-### 3. Payment Confirmation
-- Webhook updates payment status
-- User wallet/subscription automatically updated
-- Tournament entry confirmed
-- Notifications sent
-
-## 🎯 Tournament Flow
-
-### 1. View Tournaments
-```
-GET /api/tournaments?gameId=xxx&status=upcoming
-```
-
-### 2. Join Tournament
-```
-POST /api/tournaments/[id]/join
-```
-
-### 3. Pay Entry Fee (if required)
-```
-POST /api/payments/initiate
-{
-  "type": "tournament_entry",
-  "amount": 5,
-  "tournamentId": "xxx"
-}
-```
-
-### 4. Participate
-- Play matches
-- Track progress
-- Win prizes!
-
-## 🎲 Game Engines
-
-### Tic Tac Toe
-- Full game state management
-- Move validation
-- Win/draw detection
-- Undo functionality
-- AI opponent (minimax algorithm)
-
-### Connect 4
-- Full game state management
-- Column-based moves
-- Win detection (horizontal, vertical, diagonal)
-- AI opponent (minimax with alpha-beta pruning)
-
-## 🔧 Setup & Configuration
-
-### Environment Variables
-```env
-DATABASE_URL="file:./dev.db"
-LENCO_API_KEY="your-lenco-api-key"
-NODE_ENV="development"
-```
-
-### Database Setup
+1. **Clone the repository**
 ```bash
-# Push schema to database
+git clone https://github.com/YOUR_USERNAME/family-games-platform.git
+cd family-games-platform
+```
+
+2. **Install dependencies**
+```bash
+bun install
+# or
+npm install
+```
+
+3. **Set up environment variables**
+```bash
+cp .env.example .env
+# Edit .env with your values:
+# - DATABASE_URL
+# - LENCO_API_KEY
+# - NEXT_PUBLIC_APP_URL
+```
+
+4. **Initialize database**
+```bash
 bun run db:push
-
-# Seed initial data
-bun prisma/seed.ts
 ```
 
-### Run Development Server
+5. **Seed database**
 ```bash
+curl -X POST http://localhost:3000/api/seed
+```
+
+6. **Start the development servers**
+```bash
+# Terminal 1: Next.js app
+bun run dev
+
+# Terminal 2: WebSocket game server
+cd mini-services/game-socket-service
 bun run dev
 ```
 
-## 🚀 API Endpoints
+## 📖 Running the Application
+
+### Access Points
+- **Main App**: http://localhost:3000
+- **Games Hub**: http://localhost:3000/games
+- **Dashboard**: http://localhost:3000/dashboard
+- **Tournaments**: http://localhost:3000/tournaments
+- **Login**: http://localhost:3000/login
+- **Register**: http://localhost:3000/register
+
+### Services
+- **Next.js API**: Port 3000
+- **WebSocket Server**: Port 3003
+
+## 🎮 How to Play
+
+1. **Create an Account**
+   - Visit `/register` to sign up
+   - Provide email, password, username, and phone number
+
+2. **Choose a Game**
+   - Browse all 9 games in `/games`
+   - Select your preferred game
+
+3. **Start Playing**
+   - Create a room or join an existing one
+   - Share the room ID with friends for multiplayer
+
+4. **Join Tournaments**
+   - Browse available tournaments in `/tournaments`
+   - Pay entry fee via Lenco (mobile money)
+   - Compete for cash prizes
+
+5. **Track Progress**
+   - View your statistics in `/dashboard`
+   - Monitor wallet balance
+   - Check tournament history
+
+## 💳 Payment Integration
+
+### Lenco Mobile Money Collection
+
+The platform integrates with Lenco for secure mobile money payments:
+
+**Supported Countries:**
+- Zambia (zm) - Airtel, MTN
+- Malawi (mw) - Airtel, TNM
+
+**Payment Flow:**
+1. User initiates payment from app
+2. Lenco sends payment request to phone
+3. User authorizes payment on mobile device
+4. Lenco confirms payment via webhook
+5. Platform processes payment and updates user account
+
+**Payment Types:**
+- Tournament entry fees
+- Subscription payments
+- Wallet top-ups
+- Withdrawals
+
+## 🏆 Tournament System
+
+### Tournament Types
+- **Knockout**: Single elimination, winner takes all
+- **Swiss System**: Multiple rounds, consistent pairings
+- **Round Robin**: Everyone plays everyone
+
+### Prize Distribution
+Prize pools are distributed based on tournament type and participants:
+- Knockout: Winner takes 60-70%, platform keeps 10%
+- Swiss: Top 3 players get prizes (50-30-20% split)
+- Round Robin: Top 3 players get prizes
+
+### Entry Fees
+Range from K5 to K100 depending on tournament type and prize pool.
+
+## 📊 Database Schema
+
+The application uses Prisma ORM with SQLite database. Key models:
+
+- **User**: Authentication, profile, wallet, skill level
+- **Game**: All 9 games with metadata
+- **Tournament**: Tournament configuration and participants
+- **TournamentParticipant**: Player registration and status
+- **Payment**: Transaction history and Lenco integration
+- **Subscription**: User subscriptions and billing
+- **GameMatch**: Multiplayer game records
+- **Notification**: User notifications
+- **LeaderboardEntry**: Rankings and scores
+
+See `prisma/schema.prisma` for complete schema definition.
+
+## 🔌 API Routes
 
 ### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
-- `POST /api/auth/logout` - Logout user
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout
 - `GET /api/auth/me` - Get current user
 
 ### Payments
-- `POST /api/payments/initiate` - Initiate payment
+- `POST /api/payments/initiate` - Initiate Lenco payment
 - `GET /api/payments/[reference]/status` - Check payment status
-- `POST /api/payments/webhook` - Lenco webhook
-
-### Subscriptions
-- `GET /api/subscription-plans` - Get available plans
-- `GET /api/subscriptions` - Get user subscriptions
-- `POST /api/subscriptions` - Create subscription
+- `POST /api/payments/webhook` - Lenco payment webhook
 
 ### Tournaments
 - `GET /api/tournaments` - List tournaments
+- `POST /api/tournaments` - Create tournament
 - `GET /api/tournaments/[id]` - Get tournament details
 - `POST /api/tournaments/[id]/join` - Join tournament
 
-## 📊 Business Model
+### Subscriptions
+- `GET /api/subscription-plans` - Get available plans
+- `POST /api/subscriptions` - Create subscription
 
-Based on research of platforms like Chess.com, MPL, and Skillz:
+### Database
+- `POST /api/seed` - Seed database with initial data
 
-### Revenue Streams
-1. **Tournament Entry Fees** - 10% platform commission
-2. **Subscriptions** - Monthly recurring revenue
-3. **Premium Tournaments** - Higher entry fees
+## 🎨 UI Components
 
-### Pricing Strategy
-- Entry fees: K5-K100 range
-- Subscription: K0-K150/month
-- Prizes: 70-90% of entry fees distributed
+The application uses shadcn/ui components built on Radix UI:
+- Cards, Buttons, Inputs, Badges
+- Tabs, Dialogs, Dropdowns
+- Forms, Tables, Toasts
+- And many more...
 
-### Key Features
-- Skill-based gaming (not gambling)
-- Fair play enforcement
-- Secure payments
-- Instant withdrawals (future feature)
+All components are styled with Tailwind CSS for a modern, responsive design.
 
-## 🔐 Security
+## 🧪 Real-Time Gaming
 
-- Password hashing with bcryptjs
-- Secure session management via HTTP-only cookies
-- Lenco API for secure payment processing
-- Input validation on all endpoints
-- SQL injection prevention via Prisma ORM
+Game rooms use Socket.io for real-time communication:
 
-## 🌐 Lenco Payment Integration
+**Server Events:**
+- `player:join` - Player authenticates
+- `room:create` - Create new game room
+- `room:join` - Join existing room
+- `game:start` - Start game
+- `game:move` - Process game move
+- `game:updated` - Broadcast game state
+- `game:over` - Game finished
 
-### Supported Operators
-- **Zambia**: Airtel, MTN
-- **Malawi**: Airtel, TNM
+**Client Features:**
+- Automatic reconnection
+- Room ID sharing
+- Turn indicators
+- Game state synchronization
+- Move validation
 
-### Payment Methods
-- Mobile money collections
-- Automatic operator detection from phone number
-- Real-time status tracking
-- Webhook notifications
+## 📝 Environment Variables
 
-## 📱 Frontend Features
+Required environment variables in `.env`:
 
-### Landing Page
-- Game showcase with descriptions
-- Feature highlights
-- Tournament examples
-- Subscription pricing
-- How it works section
+```env
+DATABASE_URL="file:./dev.db"
+LENCO_API_KEY="your-lenco-api-key"
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
 
-### Responsive Design
-- Mobile-first approach
-- Tailwind CSS styling
-- shadcn/ui components
-- Light/dark mode support
+## 🚢 Deployment
 
-## 🔄 Next Steps for Production
+### Vercel (Recommended)
+```bash
+# Install Vercel CLI
+npm i -g vercel
 
-### Game Engines
-- Complete implementations for all 9 games
-- Add multiplayer WebSocket integration
-- Implement game matchmaking
+# Login to Vercel
+vercel login
 
-### Frontend
-- User dashboard
-- Game lobby UI
-- Tournament bracket visualization
-- Live game interface
-- Leaderboards
+# Deploy
+vercel
 
-### Backend
-- WebSocket mini-service for real-time gaming
-- Tournament bracket generation
-- Automatic prize distribution
-- Leaderboard calculations
-- Push notifications
+# Set environment variables in Vercel dashboard:
+# - DATABASE_URL (use Postgres/MySQL for production)
+# - LENCO_API_KEY
+```
 
-### Payment
-- Lenco card payments
-- Withdrawal functionality
-- Transaction history
-- Refund handling
+### Docker
+```bash
+# Build Docker image
+docker build -t family-games-platform .
 
-## 📝 Notes
+# Run containers
+docker-compose up
+```
 
-- Game engines for Tic Tac Toe and Connect 4 are fully implemented with AI
-- Database is seeded with sample games, subscription plans, and tournaments
-- Lenco integration uses mobile money collections API
-- All API routes are ready for frontend integration
-- Secure cookie-based authentication implemented
+## 🧪 Game Rules
+
+### Tic Tac Toe
+- Get 3 in a row (horizontal, vertical, or diagonal)
+- First player to win
+
+### Connect 4
+- Connect 4 discs horizontally, vertically, or diagonally
+- Players alternate dropping discs
+
+### Snakes & Ladders
+- Roll dice and move forward
+- Climb ladders to advance
+- Slide down when landing on a snake
+- First to reach square 100 wins
+
+### Draughts/Checkers
+- Move diagonally forward
+- Capture opponent pieces by jumping over them
+- Reach opposite end to crown piece as King
+- Kings can move diagonally and forward/backward
+- Win by capturing all opponent pieces
+
+### Dominoes
+- Match numbers on ends to place tiles
+- Double tiles (same number) score double
+- First to empty hand wins
+
+### Sudoku
+- Fill grid with numbers 1-9
+- Each row, column, and 3x3 box must have unique numbers
+- Complete all cells to win
+
+### Ludo
+- Roll 6 to move tokens out of home
+- Move clockwise on the track
+- Capture opponent tokens by landing on them
+- All 4 tokens must enter home column to win
+
+### Chess
+- White moves first
+- All standard chess piece movements
+- Castling (king + rook)
+- En passant (pawn capture)
+- Pawn promotion to queen
+- Checkmate opponent king to win
+
+### Scrabble
+- First word must cover center square
+- Subsequent words must connect to existing words
+- Use letter distribution: 9×A, 2×B, 2×C, etc.
+- Score based on letter values and board bonuses
 
 ## 🤝 Contributing
 
-This is a comprehensive foundation for a family games platform. Key components are in place:
-- Complete database schema
-- Authentication system
-- Payment integration
-- Tournament system
-- Game engines (partial)
-- Beautiful landing page
+Contributions are welcome! Please follow these guidelines:
 
-The platform is ready for:
-- Frontend development
-- Additional game implementations
-- WebSocket integration for multiplayer
-- Production deployment
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📜 License
+
+This project is open source and available under the MIT License.
+
+## 👥 Support
+
+For support, questions, or feedback:
+- Create an issue on GitHub
+- Email: support@your-platform.com
+
+## 🙏 Acknowledgments
+
+- Next.js team for the amazing framework
+- shadcn for the beautiful UI components
+- Prisma for the excellent ORM
+- Lenco for the payment gateway integration
+- Socket.io for real-time communication
+- Lucide for the icon library
+- All open-source contributors
+
+---
+
+**Built with ❤️ using Next.js, TypeScript, and shadcn/ui**
