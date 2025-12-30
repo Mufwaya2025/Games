@@ -232,9 +232,11 @@ export default function Home() {
                 Play Games
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="text-lg px-8">
-              View Tournaments
-            </Button>
+            <Link href="/tournaments">
+              <Button size="lg" variant="outline" className="text-lg px-8">
+                View Tournaments
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -477,10 +479,11 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Contact</h4>
+              <h4 className="font-semibold mb-4">Account</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>support@gamezone.com</li>
-                <li>+260 XXX XXX XXX</li>
+                <li><Link href="/login" className="hover:text-primary">Sign In</Link></li>
+                <li><Link href="/register" className="hover:text-primary">Create Account</Link></li>
+                <li><Link href="/dashboard" className="hover:text-primary">Dashboard</Link></li>
               </ul>
             </div>
           </div>
