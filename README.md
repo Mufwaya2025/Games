@@ -1,141 +1,309 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# Family Games Platform with Tournaments & Payments
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A comprehensive family games platform featuring 9 classic board games with real-money tournaments, subscriptions, and Lenco payment integration.
 
-## ✨ Technology Stack
+## 🎮 Games Available
 
-This scaffold provides a robust foundation built with:
+1. **Connect 4** - Classic strategy game with full game engine
+2. **Ludo** - Race your tokens to the finish
+3. **Snakes & Ladders** - Classic board game with twists
+4. **Scrabble** - Word-building game
+5. **Chess** - Ultimate strategy game
+6. **Draughts/Checkers** - Capture and crown pieces
+7. **Sudoku** - Logic puzzle game
+8. **Tic Tac Toe** - Quick matches with full game engine
+9. **Dominoes** - Match numbers tile game
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+## 🏆 Features
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### Tournament System
+- Multiple tournament types: Knockout, Round Robin, Swiss
+- Entry fees and prize pools
+- Skill-based matching (beginner, intermediate, advanced)
+- Premium-only exclusive tournaments
+- Automatic participant management
+- Prize distribution system
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+### Subscription Plans
+- **Basic (Free)**: Access to all games, practice mode, free tournaments
+- **Premium (K50/month)**: 5 free tournament entries, 10% discount, exclusive tournaments
+- **Pro (K150/month)**: Unlimited entries, 20% discount, VIP access, priority matchmaking
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
+### Payment Integration (Lenco)
+- Mobile money collections (Airtel, MTN for Zambia; Airtel, TNM for Malawi)
+- Secure payment processing via Lenco API
+- Real-time payment status tracking
+- Webhook support for payment notifications
+- Automatic wallet balance updates
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
-
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
-
-## 🚀 Quick Start
-
-```bash
-# Install dependencies
-bun install
-
-# Start development server
-bun run dev
-
-# Build for production
-bun run build
-
-# Start production server
-bun start
-```
-
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
-
-## 🤖 Powered by Z.ai
-
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+### User Features
+- User authentication (register, login, logout)
+- Profile management with skill level (ELO-style rating)
+- Wallet system for managing funds
+- Tournament participation tracking
+- Game history and statistics
+- Notifications system
 
 ## 📁 Project Structure
 
 ```
 src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+├── app/
+│   ├── api/
+│   │   ├── auth/              # Authentication endpoints
+│   │   │   ├── register/      # User registration
+│   │   │   ├── login/         # User login
+│   │   │   ├── logout/        # User logout
+│   │   │   └── me/            # Get current user
+│   │   ├── payments/           # Payment processing
+│   │   │   ├── initiate/      # Initiate Lenco payment
+│   │   │   ├── [reference]/   # Payment status check
+│   │   │   └── webhook/       # Lenco webhook handler
+│   │   ├── subscriptions/      # Subscription management
+│   │   ├── tournaments/       # Tournament system
+│   │   └── subscription-plans/ # Available plans
+│   └── page.tsx              # Landing page
+├── lib/
+│   ├── db.ts                 # Prisma client
+│   ├── lenco.ts              # Lenco payment integration
+│   └── games/                # Game engines
+│       ├── tic-tac-toe.ts    # Tic Tac Toe engine
+│       └── connect-4.ts      # Connect 4 engine
+└── components/
+    └── ui/                   # shadcn/ui components
+
+prisma/
+├── schema.prisma             # Database schema
+└── seed.ts                  # Database seed script
 ```
 
-## 🎨 Available Features & Components
+## 🗄️ Database Schema
 
-This scaffold includes a comprehensive set of modern web development tools:
+### Core Models
+- **User** - User accounts with authentication, wallet, skill level
+- **Game** - Available games with metadata
+- **Tournament** - Tournaments with entry fees and prizes
+- **TournamentParticipant** - Tournament participants and results
+- **SubscriptionPlan** - Subscription tier definitions
+- **Subscription** - User subscriptions
+- **Payment** - Payment transactions
+- **GameMatch** - Individual game matches
+- **LeaderboardEntry** - Leaderboard rankings
+- **Notification** - User notifications
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+## 💳 Payment Flow (Lenco)
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+### 1. Initiate Payment
+```
+POST /api/payments/initiate
+{
+  "type": "subscription|tournament_entry|wallet_topup",
+  "amount": 50,
+  "phone": "260XXXXXXXXX",
+  "operator": "airtel|mtn",
+  "country": "zm|mw"
+}
+```
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+### 2. Complete Payment
+User authorizes payment on their phone via mobile money
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+### 3. Payment Confirmation
+- Webhook updates payment status
+- User wallet/subscription automatically updated
+- Tournament entry confirmed
+- Notifications sent
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+## 🎯 Tournament Flow
 
-## 🤝 Get Started with Z.ai
+### 1. View Tournaments
+```
+GET /api/tournaments?gameId=xxx&status=upcoming
+```
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+### 2. Join Tournament
+```
+POST /api/tournaments/[id]/join
+```
 
----
+### 3. Pay Entry Fee (if required)
+```
+POST /api/payments/initiate
+{
+  "type": "tournament_entry",
+  "amount": 5,
+  "tournamentId": "xxx"
+}
+```
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+### 4. Participate
+- Play matches
+- Track progress
+- Win prizes!
+
+## 🎲 Game Engines
+
+### Tic Tac Toe
+- Full game state management
+- Move validation
+- Win/draw detection
+- Undo functionality
+- AI opponent (minimax algorithm)
+
+### Connect 4
+- Full game state management
+- Column-based moves
+- Win detection (horizontal, vertical, diagonal)
+- AI opponent (minimax with alpha-beta pruning)
+
+## 🔧 Setup & Configuration
+
+### Environment Variables
+```env
+DATABASE_URL="file:./dev.db"
+LENCO_API_KEY="your-lenco-api-key"
+NODE_ENV="development"
+```
+
+### Database Setup
+```bash
+# Push schema to database
+bun run db:push
+
+# Seed initial data
+bun prisma/seed.ts
+```
+
+### Run Development Server
+```bash
+bun run dev
+```
+
+## 🚀 API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/logout` - Logout user
+- `GET /api/auth/me` - Get current user
+
+### Payments
+- `POST /api/payments/initiate` - Initiate payment
+- `GET /api/payments/[reference]/status` - Check payment status
+- `POST /api/payments/webhook` - Lenco webhook
+
+### Subscriptions
+- `GET /api/subscription-plans` - Get available plans
+- `GET /api/subscriptions` - Get user subscriptions
+- `POST /api/subscriptions` - Create subscription
+
+### Tournaments
+- `GET /api/tournaments` - List tournaments
+- `GET /api/tournaments/[id]` - Get tournament details
+- `POST /api/tournaments/[id]/join` - Join tournament
+
+## 📊 Business Model
+
+Based on research of platforms like Chess.com, MPL, and Skillz:
+
+### Revenue Streams
+1. **Tournament Entry Fees** - 10% platform commission
+2. **Subscriptions** - Monthly recurring revenue
+3. **Premium Tournaments** - Higher entry fees
+
+### Pricing Strategy
+- Entry fees: K5-K100 range
+- Subscription: K0-K150/month
+- Prizes: 70-90% of entry fees distributed
+
+### Key Features
+- Skill-based gaming (not gambling)
+- Fair play enforcement
+- Secure payments
+- Instant withdrawals (future feature)
+
+## 🔐 Security
+
+- Password hashing with bcryptjs
+- Secure session management via HTTP-only cookies
+- Lenco API for secure payment processing
+- Input validation on all endpoints
+- SQL injection prevention via Prisma ORM
+
+## 🌐 Lenco Payment Integration
+
+### Supported Operators
+- **Zambia**: Airtel, MTN
+- **Malawi**: Airtel, TNM
+
+### Payment Methods
+- Mobile money collections
+- Automatic operator detection from phone number
+- Real-time status tracking
+- Webhook notifications
+
+## 📱 Frontend Features
+
+### Landing Page
+- Game showcase with descriptions
+- Feature highlights
+- Tournament examples
+- Subscription pricing
+- How it works section
+
+### Responsive Design
+- Mobile-first approach
+- Tailwind CSS styling
+- shadcn/ui components
+- Light/dark mode support
+
+## 🔄 Next Steps for Production
+
+### Game Engines
+- Complete implementations for all 9 games
+- Add multiplayer WebSocket integration
+- Implement game matchmaking
+
+### Frontend
+- User dashboard
+- Game lobby UI
+- Tournament bracket visualization
+- Live game interface
+- Leaderboards
+
+### Backend
+- WebSocket mini-service for real-time gaming
+- Tournament bracket generation
+- Automatic prize distribution
+- Leaderboard calculations
+- Push notifications
+
+### Payment
+- Lenco card payments
+- Withdrawal functionality
+- Transaction history
+- Refund handling
+
+## 📝 Notes
+
+- Game engines for Tic Tac Toe and Connect 4 are fully implemented with AI
+- Database is seeded with sample games, subscription plans, and tournaments
+- Lenco integration uses mobile money collections API
+- All API routes are ready for frontend integration
+- Secure cookie-based authentication implemented
+
+## 🤝 Contributing
+
+This is a comprehensive foundation for a family games platform. Key components are in place:
+- Complete database schema
+- Authentication system
+- Payment integration
+- Tournament system
+- Game engines (partial)
+- Beautiful landing page
+
+The platform is ready for:
+- Frontend development
+- Additional game implementations
+- WebSocket integration for multiplayer
+- Production deployment

@@ -1,7 +1,7 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Looking for ways to speed up your queries, or scale easily with your serverless or cloud functions?
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
@@ -13,20 +13,211 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// User model with authentication and profile
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                String   @id @default(cuid())
+  email             String   @unique
+  password          String
+  name              String?
+  username          String?  @unique
+  avatar            String?
+  phone             String?
+  country           String?  // For Lenco payment
+  skillLevel        Int      @default(1000) // ELO-style rating
+  walletBalance     Float    @default(0) // In local currency
+  isVerified        Boolean  @default(false)
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relations
+  subscriptions      Subscription[]
+  payments          Payment[]
+  tournamentParticipants TournamentParticipant[]
+  player1Matches     GameMatch[] @relation("Player1Matches")
+  player2Matches     GameMatch[] @relation("Player2Matches")
+  leaderboards       LeaderboardEntry[]
+  notifications      Notification[]
 }
 
-model Post {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+// Subscription plans
+model SubscriptionPlan {
+  id                String   @id @default(cuid())
+  name              String   // Basic, Premium, Pro
+  description       String?
+  priceMonthly      Float    // Monthly price
+  priceYearly       Float    // Yearly price
+  currency          String   @default("ZMW")
+  features          String   // JSON string of features
+  tournamentEntries Int      @default(0) // Free tournament entries per month
+  discount          Float    @default(0) // Discount on tournament entry fees
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  subscriptions     Subscription[]
+}
+
+// User subscriptions
+model Subscription {
+  id                String   @id @default(cuid())
+  userId            String
+  planId            String
+  status            String   @default("active") // active, cancelled, expired
+  startDate         DateTime
+  endDate           DateTime
+  billingCycle      String   // monthly, yearly
+  autoRenew         Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan              SubscriptionPlan @relation(fields: [planId], references: [id])
+
+  @@unique([userId, planId])
+}
+
+// Payment transactions
+model Payment {
+  id                String   @id @default(cuid())
+  userId            String
+  type              String   // subscription, tournament_entry, wallet_topup, withdrawal
+  amount            Float
+  currency          String   @default("ZMW")
+  status            String   @default("pending") // pending, successful, failed
+  paymentMethod     String   // lenco_mobile_money, lenco_card
+  paymentProvider   String   @default("lenco")
+  providerReference String?  // Reference from Lenco
+  transactionId     String?  @unique
+  fee               Float    @default(0)
+  bearer            String   @default("customer") // merchant, customer
+  description       String?
+  metadata          String?  // JSON string for additional data
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Games available on platform
+model Game {
+  id                String   @id @default(cuid())
+  name              String   // Connect 4, Ludo, etc.
+  slug              String   @unique
+  description       String?
+  icon              String?
+  isMultiplayer     Boolean  @default(true)
+  minPlayers        Int      @default(2)
+  maxPlayers        Int      @default(2)
+  category          String?  // board, puzzle, strategy, casual
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  tournaments       Tournament[]
+  gameMatches       GameMatch[]
+}
+
+// Tournaments
+model Tournament {
+  id                String   @id @default(cuid())
+  gameId            String
+  name              String
+  description       String?
+  type              String   // knockout, round_robin, swiss
+  format            String   // 1v1, group_stage
+  entryFee          Float    @default(0)
+  prizePool         Float    @default(0)
+  prizeDistribution String?  // JSON string of prize distribution
+  platformFee       Float    @default(0.1) // 10% platform fee
+  minParticipants   Int      @default(4)
+  maxParticipants   Int?
+  currentParticipants Int    @default(0)
+  status            String   @default("upcoming") // upcoming, ongoing, completed, cancelled
+  startTime         DateTime
+  endTime           DateTime?
+  registrationDeadline DateTime
+  skillLevel        String?  // beginner, intermediate, advanced, all
+  isPremium         Boolean  @default(false) // Premium only tournament
+  rules             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  game              Game     @relation(fields: [gameId], references: [id])
+  participants      TournamentParticipant[]
+  gameMatches       GameMatch[]
+}
+
+// Tournament participants
+model TournamentParticipant {
+  id                String   @id @default(cuid())
+  tournamentId      String
+  userId            String
+  status            String   @default("registered") // registered, eliminated, winner, runner_up
+  score             Float    @default(0)
+  prizeWon          Float    @default(0)
+  hasPaid           Boolean  @default(false)
+  joinedAt          DateTime @default(now())
+  eliminatedAt      DateTime?
+
+  tournament        Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tournamentId, userId])
+}
+
+// Game matches (for multiplayer games)
+model GameMatch {
+  id                String   @id @default(cuid())
+  gameId            String
+  player1Id         String
+  player2Id         String?
+  tournamentId      String?
+  status            String   @default("waiting") // waiting, in_progress, completed, abandoned
+  winnerId          String?
+  score             String?  // JSON string of game score
+  moves             String?  // JSON string of game moves
+  startTime         DateTime?
+  endTime           DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  game              Game     @relation(fields: [gameId], references: [id])
+  player1           User     @relation("Player1Matches", fields: [player1Id], references: [id])
+  player2           User?    @relation("Player2Matches", fields: [player2Id], references: [id])
+  tournament        Tournament? @relation(fields: [tournamentId], references: [id])
+}
+
+// Leaderboard entries
+model LeaderboardEntry {
+  id                String   @id @default(cuid())
+  userId            String
+  gameId            String
+  rank              Int
+  score             Float
+  gamesPlayed       Int      @default(0)
+  wins              Int      @default(0)
+  losses            Int      @default(0)
+  draws             Int      @default(0)
+  period            String   // weekly, monthly, all_time
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId, period])
+}
+
+// Notifications
+model Notification {
+  id                String   @id @default(cuid())
+  userId            String
+  type              String   // tournament_reminder, payment_success, tournament_result, etc.
+  title             String
+  message           String
+  isRead            Boolean  @default(false)
+  metadata          String?  // JSON string for additional data
+  createdAt         DateTime @default(now())
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
